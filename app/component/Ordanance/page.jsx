@@ -654,7 +654,7 @@ export default function OrdBilanPage({
               <div className="overflow-x-auto">
                 <table className="w-full">
                   <thead>
-                    <tr className="bg-gradient-to-r bg-[var(--color-400)] text-white">
+                    <tr className="bg-[var(--color-400)] text-white">
                       <th className="text-left px-6 py-4 font-semibold text-sm uppercase tracking-wider">
                         #
                       </th>
@@ -702,7 +702,7 @@ export default function OrdBilanPage({
                               <Button
                                 size="icon"
                                 variant="ghost"
-                                className="h-8 w-8 hover:bg-blue-50 text-blue-600"
+                                className="h-8 w-8 hover:bg-[var(--color-100)] text-[var(--color-700)] transition-colors"
                                 onClick={(e) => {
                                   e.stopPropagation();
                                   handleEditOrdonnance(ord);
@@ -714,7 +714,7 @@ export default function OrdBilanPage({
                               <Button
                                 size="icon"
                                 variant="ghost"
-                                className="h-8 w-8 hover:bg-red-50 text-red-500"
+                                className="h-8 w-8 hover:bg-red-50 text-red-500 hover:text-red-700 transition-colors"
                                 onClick={(e) => {
                                   e.stopPropagation();
                                   confirmDelete("ord", ord);
@@ -785,7 +785,7 @@ export default function OrdBilanPage({
                                     setSelectedOrdonnance(null);
                                     handleEditOrdonnance(ord);
                                   }}
-                                  className="text-blue-600 border-blue-200 hover:bg-blue-50 flex items-center gap-2"
+                                  className="border-[var(--color-300)] text-[var(--color-700)] hover:bg-[var(--color-50)] flex items-center gap-2"
                                 >
                                   <Edit2 size={16} />
                                   Modifier l'Ordonnance
@@ -822,7 +822,7 @@ export default function OrdBilanPage({
               Aucun bilan reçu trouvé.
             </p>
           ) : (
-            <div className="bg-white rounded-xl shadow-lg overflow-hidden border border-blue-100">
+            <div className="bg-white rounded-xl shadow-lg overflow-hidden border border-[var(--color-100)]">
               <div className="overflow-x-auto">
                 <table className="w-full">
                   <thead>
@@ -846,7 +846,7 @@ export default function OrdBilanPage({
                         onOpenChange={(open) => !open && setSelectedBilan(null)}
                       >
                         <tr
-                          className={`cursor-pointer transition-colors hover:bg-blue-50 ${
+                          className={`cursor-pointer transition-colors hover:bg-[var(--color-50)] ${
                             index % 2 === 0 ? "bg-white" : "bg-gray-50"
                           }`}
                           onClick={() => setSelectedBilan(bilan)}
@@ -872,7 +872,7 @@ export default function OrdBilanPage({
                               <Button
                                 size="icon"
                                 variant="ghost"
-                                className="h-8 w-8 hover:bg-blue-50 text-blue-600"
+                                className="h-8 w-8 hover:bg-[var(--color-100)] text-[var(--color-700)] transition-colors"
                                 onClick={(e) => {
                                   e.stopPropagation();
                                   handleEditBilan(bilan);
@@ -884,7 +884,7 @@ export default function OrdBilanPage({
                               <Button
                                 size="icon"
                                 variant="ghost"
-                                className="h-8 w-8 hover:bg-red-50 text-red-500"
+                                className="h-8 w-8 hover:bg-red-50 text-red-500 hover:text-red-700 transition-colors"
                                 onClick={(e) => {
                                   e.stopPropagation();
                                   confirmDelete("bilan", bilan);
@@ -900,16 +900,16 @@ export default function OrdBilanPage({
                         {selectedBilan?.id === bilan.id && (
                           <DialogContent className="sm:min-w-4xl w-full bg-white rounded-xl p-6 shadow-lg">
                             <DialogHeader>
-                              <DialogTitle className="text-green-700 text-lg font-semibold">
+                              <DialogTitle className="text-[var(--color-700)] text-lg font-semibold">
                                 Détails du Bilan #{selectedBilan.id}
                               </DialogTitle>
                             </DialogHeader>
 
                             {selectedBilan.items?.length > 0 ? (
                               <>
-                                <div className="mt-4 border border-green-100 rounded-xl overflow-hidden">
+                                <div className="mt-4 border border-[var(--color-100)] rounded-xl overflow-hidden">
                                   <table className="w-full border-collapse text-sm">
-                                    <thead className="bg-green-100 text-green-700">
+                                    <thead className="bg-[var(--color-100)] text-[var(--color-700)]">
                                       <tr>
                                         <th className="text-left py-3 px-4 font-semibold">
                                           Nom du Bilan
@@ -926,7 +926,7 @@ export default function OrdBilanPage({
                                       {selectedBilan.items.map((item, i) => (
                                         <tr
                                           key={i}
-                                          className="border-b border-green-100 hover:bg-green-50 transition-colors"
+                                          className="border-b border-[var(--color-100)] hover:bg-[var(--color-50)] transition-colors"
                                         >
                                           <td className="py-3 px-4 font-medium text-gray-800">
                                             {item.bilan?.nom || "—"}
@@ -944,7 +944,7 @@ export default function OrdBilanPage({
                                                   e.target.value,
                                                 )
                                               }
-                                              className="w-full border rounded-lg px-3 py-1 focus:ring-2 focus:ring-green-500"
+                                              className="w-full border border-[var(--color-200)] rounded-lg px-3 py-1 focus:ring-2 focus:ring-[var(--color-400)] outline-none"
                                             />
                                           </td>
                                           <td className="py-3 px-4">
@@ -959,7 +959,7 @@ export default function OrdBilanPage({
                                                   e.target.value,
                                                 )
                                               }
-                                              className="w-full border rounded-lg px-3 py-1 focus:ring-2 focus:ring-green-500"
+                                              className="w-full border border-[var(--color-200)] rounded-lg px-3 py-1 focus:ring-2 focus:ring-[var(--color-400)] outline-none"
                                               rows={1}
                                             />
                                           </td>
@@ -977,7 +977,7 @@ export default function OrdBilanPage({
                                       setSelectedBilan(null);
                                       handleEditBilan(currentBilan);
                                     }}
-                                    className="text-blue-600 border-blue-200 hover:bg-blue-50 flex items-center gap-2"
+                                    className="border-[var(--color-300)] text-[var(--color-700)] hover:bg-[var(--color-50)] flex items-center gap-2"
                                   >
                                     <Edit2 size={16} />
                                     Modifier les analyses
@@ -986,7 +986,7 @@ export default function OrdBilanPage({
                                     onClick={() =>
                                       handlePrintBilanElectron(selectedBilan)
                                     }
-                                    className="bg-green-600 hover:bg-green-700 text-white"
+                                    className="bg-[var(--color-600)] hover:bg-[var(--color-700)] text-white"
                                   >
                                     🖨️ Imprimer le Bilan
                                   </Button>
@@ -996,7 +996,7 @@ export default function OrdBilanPage({
                                       handleSaveBilan(selectedBilan)
                                     }
                                     disabled={isSavingBilan}
-                                    className="bg-blue-600 hover:bg-blue-700 text-white flex items-center gap-2"
+                                    className="bg-emerald-600 hover:bg-emerald-700 text-white flex items-center gap-2"
                                   >
                                     {isSavingBilan && (
                                       <Loader2 className="w-4 h-4 animate-spin" />
@@ -1028,11 +1028,11 @@ export default function OrdBilanPage({
               Aucune justification médicale trouvée.
             </p>
           ) : (
-            <div className="bg-white rounded-xl shadow-lg overflow-hidden border border-purple-100">
+            <div className="bg-white rounded-xl shadow-lg overflow-hidden border border-[var(--color-100)]">
               <div className="overflow-x-auto">
                 <table className="w-full">
                   <thead>
-                    <tr className="bg-gradient-to-r from-purple-600 to-indigo-600 text-white">
+                    <tr className="bg-[var(--color-400)] text-white">
                       <th className="text-left px-6 py-4 font-semibold text-sm uppercase tracking-wider">
                         #
                       </th>
@@ -1057,18 +1057,18 @@ export default function OrdBilanPage({
                         }
                       >
                         <tr
-                          className={`cursor-pointer transition-colors hover:bg-purple-50/50 ${
+                          className={`cursor-pointer transition-colors hover:bg-[var(--color-50)] ${
                             index % 2 === 0 ? "bg-white" : "bg-gray-50"
                           }`}
                           onClick={() => setSelectedJustification({ ...justif })}
                         >
                           <td className="px-6 py-4">
-                            <span className="inline-flex items-center px-3 py-1 rounded-full text-sm font-semibold bg-purple-100 text-purple-800">
+                            <span className="inline-flex items-center px-3 py-1 rounded-full text-sm font-semibold bg-[var(--color-100)] text-[var(--color-800)]">
                               Justification #{justif.id}
                             </span>
                           </td>
                           <td className="px-6 py-4">
-                            <p className="font-semibold text-gray-800 line-clamp-2">
+                            <p className="text-sm font-medium text-gray-800 line-clamp-2">
                               {justif.texte || "Justification médicale"}
                             </p>
                           </td>
@@ -1076,7 +1076,7 @@ export default function OrdBilanPage({
                             <div className="flex items-center gap-2 text-sm text-gray-700 font-medium">
                               <Calendar
                                 size={16}
-                                className="text-purple-600"
+                                className="text-[var(--color-500)]"
                               />
                               {new Date(justif.createdAt).toLocaleDateString(
                                 "fr-FR",
@@ -1088,7 +1088,7 @@ export default function OrdBilanPage({
                               <Button
                                 size="icon"
                                 variant="ghost"
-                                className="h-8 w-8 hover:bg-purple-50 text-purple-600"
+                                className="h-8 w-8 hover:bg-[var(--color-100)] text-[var(--color-700)] transition-colors"
                                 onClick={(e) => {
                                   e.stopPropagation();
                                   handleEditJustification(justif);
@@ -1100,7 +1100,7 @@ export default function OrdBilanPage({
                               <Button
                                 size="icon"
                                 variant="ghost"
-                                className="h-8 w-8 hover:bg-red-50 text-red-500"
+                                className="h-8 w-8 hover:bg-red-50 text-red-500 hover:text-red-700 transition-colors"
                                 onClick={(e) => {
                                   e.stopPropagation();
                                   confirmDelete("justif", justif);
@@ -1116,7 +1116,7 @@ export default function OrdBilanPage({
                         {selectedJustification?.id === justif.id && (
                           <DialogContent className="sm:max-w-2xl w-full bg-white rounded-xl p-6 shadow-xl">
                             <DialogHeader>
-                              <DialogTitle className="text-purple-700 text-lg font-semibold flex items-center gap-2">
+                              <DialogTitle className="text-[var(--color-700)] text-lg font-semibold flex items-center gap-2">
                                 <FileText size={20} />
                                 Détails de la Justification Médicale #{selectedJustification.id}
                               </DialogTitle>
@@ -1125,7 +1125,7 @@ export default function OrdBilanPage({
                             <div className="mt-4 space-y-4">
                               {/* Texte médical */}
                               <div>
-                                <label className="block text-xs font-semibold text-gray-700 mb-1">
+                                <label className="block text-xs font-semibold text-[var(--color-700)] mb-1">
                                   Texte de la justification
                                 </label>
                                 <textarea
@@ -1139,19 +1139,19 @@ export default function OrdBilanPage({
                                     )
                                   }
                                   placeholder="Saisissez la justification médicale..."
-                                  className="w-full px-3 py-2 border rounded-lg text-sm focus:ring-2 focus:ring-purple-500 outline-none"
+                                  className="w-full px-3 py-2 border border-[var(--color-200)] rounded-lg text-sm focus:ring-2 focus:ring-[var(--color-400)] outline-none"
                                 />
                               </div>
                             </div>
 
-                            <div className="flex justify-end gap-2 mt-6 pt-4 border-t">
+                            <div className="flex justify-end gap-2 mt-6 pt-4 border-t border-[var(--color-100)]">
                               <Button
                                 onClick={() =>
                                   handlePrintJustificationElectron(
                                     selectedJustification,
                                   )
                                 }
-                                className="bg-purple-600 hover:bg-purple-700 text-white"
+                                className="bg-[var(--color-600)] hover:bg-[var(--color-700)] text-white"
                               >
                                 🖨️ Imprimer la Justification
                               </Button>
@@ -1161,7 +1161,7 @@ export default function OrdBilanPage({
                                   handleSaveJustification(selectedJustification)
                                 }
                                 disabled={isSavingJustif}
-                                className="bg-[var(--color-600)] hover:bg-[var(--color-700)] text-white flex items-center gap-2"
+                                className="bg-emerald-600 hover:bg-emerald-700 text-white flex items-center gap-2"
                               >
                                 {isSavingJustif && (
                                   <Loader2 className="w-4 h-4 animate-spin" />

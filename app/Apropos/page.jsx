@@ -38,9 +38,22 @@ import {
   ArrowRight,
   Play,
   TrendingUp,
+  TrendingDown,
   Settings,
   Maximize2,
   ZoomIn,
+  Wallet,
+  CreditCard,
+  Coins,
+  Receipt,
+  BarChart3,
+  PieChart,
+  DollarSign,
+  AlertCircle,
+  Bot,
+  Zap,
+  Wifi,
+  X,
 } from "lucide-react";
 import {
   Card,
@@ -88,6 +101,18 @@ const CAROUSEL_SLIDES = [
     image: "/Apropos/consultations.png",
     link: "/Consulter",
     linkLabel: "Gérer les Consultations",
+  },
+  {
+    id: 17,
+    title: "Chat Assistant IA Médical",
+    subtitle: "Aide à la rédaction et à la synthèse clinique en temps réel",
+    desc: "Discutez avec l'assistant IA depuis n'importe quelle page : rédaction de justifications et de courriers pour confrères, explications claires aux parents et synthèse des signes de gravité, avec réponses en streaming et copie en 1 clic.",
+    badge: "Chat IA",
+    icon: Sparkles,
+    color: "from-[var(--color-600)] to-[var(--color-800)]",
+    image: "/Apropos/chatia.png",
+    link: "/Consulter",
+    linkLabel: "Essayer l'Assistant IA",
   },
   {
     id: 3,
@@ -209,7 +234,453 @@ const CAROUSEL_SLIDES = [
     link: "/Accueill",
     linkLabel: "Lancer l'Application",
   },
+  {
+    id: 13,
+    title: "Finances, Trésorerie & Bénéfice Net",
+    subtitle: "Pilotage en temps réel des recettes, charges et bénéfices",
+    desc: "Tableau de bord financier complet : calcul automatique du Bénéfice Net (Versements reçus moins Dépenses réelles), suivi du Crédit Patients Global et filtrage multi-périodes.",
+    badge: "Finance & Bénéfice",
+    icon: Wallet,
+    color: "from-emerald-600 to-teal-700",
+    mockup: "finance-benefice",
+    link: "/Finance",
+    linkLabel: "Ouvrir Finance & Trésorerie",
+  },
+  {
+    id: 14,
+    title: "Versements & Paiements Patients",
+    subtitle: "Règlements multi-tranches & Suivi des créances",
+    desc: "Encaissement des versements par consultation (Espèces, règlements partiels ou soldés), calcul instantané du reste à payer et gestion centralisée des patients débiteurs.",
+    badge: "Versements & Paiements",
+    icon: Coins,
+    color: "from-cyan-600 to-emerald-600",
+    mockup: "versement-paiement",
+    link: "/Patients",
+    linkLabel: "Voir Paiements Patients",
+  },
+  {
+    id: 15,
+    title: "Statistiques Financières & Graphiques",
+    subtitle: "Évolution Recettes / Dépenses / Bénéfice & Répartition",
+    desc: "Visualisation analytique avancée : courbes chronologiques des recettes, dépenses et bénéfice net, comparatif mensuel en barres et répartition des consultations soldées, partielles et impayées.",
+    badge: "Stats Financières",
+    icon: BarChart3,
+    color: "from-blue-600 to-cyan-600",
+    mockup: "finance-stats",
+    link: "/Finance",
+    linkLabel: "Explorer les Statistiques",
+  },
+  {
+    id: 16,
+    title: "Gestion des Dépenses & Charges du Cabinet",
+    subtitle: "Traçabilité des décaissements & Filtrage par période",
+    desc: "Enregistrement, modification et suivi détaillé des charges de fonctionnement du cabinet avec recherche instantanée par motif et impact direct sur le bénéfice net.",
+    badge: "Dépenses & Charges",
+    icon: Receipt,
+    color: "from-rose-600 to-orange-600",
+    mockup: "depenses",
+    link: "/Depenses",
+    linkLabel: "Gérer les Dépenses",
+  },
 ];
+
+// === New Financial & Analytics Highlights Data ===
+const NEW_FINANCIAL_MODULES = [
+  {
+    icon: Coins,
+    badge: "Versements",
+    title: "Versements & Encaissements",
+    desc: "Enregistrez des versements partiels ou complets sur chaque consultation, avec mode de règlement, date et suivi instantané des patients débiteurs.",
+    metrics: ["Multi-versements par visite", "Sélection rapide des débiteurs", "Journal chronologique"],
+    accent: "emerald",
+    link: "/Finance",
+    linkLabel: "Gérer les Versements",
+  },
+  {
+    icon: CreditCard,
+    badge: "Paiements",
+    title: "Paiements & Crédits Patients",
+    desc: "Vue financière intégrée dans chaque dossier patient : statut Soldée, Partielle ou Impayée, calcul du reste à payer et historique complet des règlements.",
+    metrics: ["Statuts Payé / Partiel / Impayé", "Reste à payer automatique", "Historique par dossier"],
+    accent: "blue",
+    link: "/Patients",
+    linkLabel: "Voir Dossiers Patients",
+  },
+  {
+    icon: Wallet,
+    badge: "Bénéfice & Dépenses",
+    title: "Bénéfice Net & Charges",
+    desc: "Calcul automatique du Bénéfice Net (Versements encaissés − Dépenses réelles) avec badge Positif / Déficit et gestion dédiée des charges du cabinet.",
+    metrics: ["Total Versements vs Dépenses", "Bénéfice Net en temps réel", "Suivi des charges"],
+    accent: "teal",
+    link: "/Depenses",
+    linkLabel: "Accéder aux Dépenses",
+  },
+  {
+    icon: BarChart3,
+    badge: "Statistiques",
+    title: "Statistiques Médicales & Financières",
+    desc: "Double analytique : activité clinique (consultations, horaires, top médicaments) et courbes financières (évolution Recettes, Dépenses, Bénéfice et taux de recouvrement).",
+    metrics: ["Courbes Recettes & Bénéfice", "Répartition des règlements", "Stats cliniques /Accueill"],
+    accent: "indigo",
+    link: "/Accueill",
+    linkLabel: "Ouvrir les Statistiques",
+  },
+];
+
+// === Built-in Interactive UI Preview Renderer for Modules Without Static Screenshots ===
+function SlideMockupPreview({ type, compact = false }) {
+  if (type === "finance-benefice") {
+    return (
+      <div className={`w-full h-full bg-slate-50 text-slate-800 flex flex-col justify-between ${compact ? "p-2 gap-1.5" : "p-3 sm:p-4 gap-2.5"} overflow-hidden select-none`}>
+        <div className="flex items-center justify-between">
+          <div className="flex items-center gap-1.5">
+            <div className="p-1 rounded-lg bg-emerald-600 text-white">
+              <DollarSign className={compact ? "w-2.5 h-2.5" : "w-3.5 h-3.5"} />
+            </div>
+            <span className={`font-extrabold text-slate-800 ${compact ? "text-[8px]" : "text-xs"}`}>
+              Finances & Trésorerie
+            </span>
+          </div>
+          <span className={`px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold ${compact ? "text-[7px]" : "text-[10px]"}`}>
+            Ce mois
+          </span>
+        </div>
+
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
+          {[
+            { label: "Versements", val: "+148 000 DZD", cls: "border-emerald-200 text-emerald-700" },
+            { label: "Dépenses", val: "-32 500 DZD", cls: "border-rose-200 text-rose-700" },
+            { label: "Bénéfice Net", val: "115 500 DZD", cls: "border-emerald-400 text-emerald-800 bg-emerald-50/40" },
+            { label: "Crédit Global", val: "14 000 DZD", cls: "border-amber-200 text-amber-800" },
+          ].map((kpi) => (
+            <div key={kpi.label} className={`rounded-lg bg-white border ${kpi.cls} ${compact ? "p-1" : "p-2"} shadow-2xs`}>
+              <div className={`${compact ? "text-[6px]" : "text-[9px]"} uppercase font-bold opacity-80 truncate`}>{kpi.label}</div>
+              <div className={`${compact ? "text-[7px]" : "text-[11px]"} font-extrabold truncate mt-0.5`}>{kpi.val}</div>
+            </div>
+          ))}
+        </div>
+
+        {!compact && (
+          <div className="grid grid-cols-2 gap-2 flex-1 min-h-0">
+            <div className="bg-white rounded-lg border border-slate-200 p-2 flex flex-col justify-between">
+              <div className="text-[10px] font-bold text-emerald-700 flex items-center justify-between border-b border-slate-100 pb-1">
+                <span>Versements récents</span>
+                <span className="text-[9px] bg-emerald-50 px-1.5 py-0.5 rounded">+Encaissement</span>
+              </div>
+              <div className="space-y-1 mt-1 text-[9px]">
+                <div className="flex justify-between"><span>Consultation #142 · Espèces</span><span className="font-bold text-emerald-700">+2 000 DZD</span></div>
+                <div className="flex justify-between"><span>Consultation #141 · Espèces</span><span className="font-bold text-emerald-700">+2 500 DZD</span></div>
+                <div className="flex justify-between"><span>Consultation #139 · Solde</span><span className="font-bold text-emerald-700">+1 500 DZD</span></div>
+              </div>
+            </div>
+            <div className="bg-white rounded-lg border border-slate-200 p-2 flex flex-col justify-between">
+              <div className="text-[10px] font-bold text-rose-700 flex items-center justify-between border-b border-slate-100 pb-1">
+                <span>Dépenses & Charges</span>
+                <span className="text-[9px] bg-rose-50 px-1.5 py-0.5 rounded">-Décaissement</span>
+              </div>
+              <div className="space-y-1 mt-1 text-[9px]">
+                <div className="flex justify-between"><span>Consommables médicaux</span><span className="font-bold text-rose-700">-12 000 DZD</span></div>
+                <div className="flex justify-between"><span>Entretien & hygiène</span><span className="font-bold text-rose-700">-8 500 DZD</span></div>
+                <div className="flex justify-between"><span>Facture électricité / internet</span><span className="font-bold text-rose-700">-12 000 DZD</span></div>
+              </div>
+            </div>
+          </div>
+        )}
+      </div>
+    );
+  }
+
+  if (type === "versement-paiement") {
+    return (
+      <div className={`w-full h-full bg-slate-50 text-slate-800 flex flex-col justify-between ${compact ? "p-2 gap-1.5" : "p-3 sm:p-4 gap-2.5"} overflow-hidden select-none`}>
+        <div className="flex items-center justify-between">
+          <div className="flex items-center gap-1.5">
+            <div className="p-1 rounded-lg bg-cyan-600 text-white">
+              <Coins className={compact ? "w-2.5 h-2.5" : "w-3.5 h-3.5"} />
+            </div>
+            <span className={`font-extrabold ${compact ? "text-[8px]" : "text-xs"}`}>
+              Paiements & Versements Patient
+            </span>
+          </div>
+          <span className={`px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold ${compact ? "text-[7px]" : "text-[10px]"}`}>
+            Recouvrement 88%
+          </span>
+        </div>
+
+        <div className="grid grid-cols-3 gap-1.5">
+          <div className={`bg-white rounded-lg border border-slate-200 ${compact ? "p-1" : "p-2"}`}>
+            <div className={`${compact ? "text-[6px]" : "text-[9px]"} text-slate-500 font-semibold`}>Total Consultations</div>
+            <div className={`${compact ? "text-[7px]" : "text-[11px]"} font-extrabold text-slate-800`}>12 000 DZD</div>
+          </div>
+          <div className={`bg-white rounded-lg border border-emerald-200 ${compact ? "p-1" : "p-2"}`}>
+            <div className={`${compact ? "text-[6px]" : "text-[9px]"} text-emerald-700 font-semibold`}>Total Payé</div>
+            <div className={`${compact ? "text-[7px]" : "text-[11px]"} font-extrabold text-emerald-700`}>10 500 DZD</div>
+          </div>
+          <div className={`bg-white rounded-lg border border-amber-200 ${compact ? "p-1" : "p-2"}`}>
+            <div className={`${compact ? "text-[6px]" : "text-[9px]"} text-amber-700 font-semibold`}>Reste / Crédit</div>
+            <div className={`${compact ? "text-[7px]" : "text-[11px]"} font-extrabold text-amber-700`}>1 500 DZD</div>
+          </div>
+        </div>
+
+        {!compact && (
+          <div className="bg-white rounded-lg border border-slate-200 p-2.5 space-y-1.5 flex-1">
+            <div className="text-[10px] font-bold text-slate-700 border-b border-slate-100 pb-1 flex justify-between">
+              <span>Détail des consultations & règlements</span>
+              <span className="text-emerald-700">+ Nouveau versement</span>
+            </div>
+            {[
+              { id: "Visite #3", prix: "2 500 DZD", paye: "2 500 DZD", status: "Payé", badge: "bg-emerald-100 text-emerald-700" },
+              { id: "Visite #2", prix: "2 500 DZD", paye: "1 000 DZD", status: "Partiel", badge: "bg-amber-100 text-amber-700" },
+              { id: "Visite #1", prix: "2 000 DZD", paye: "0 DZD", status: "Impayé", badge: "bg-rose-100 text-rose-700" },
+            ].map((row) => (
+              <div key={row.id} className="flex items-center justify-between text-[9.5px] py-1 border-b border-slate-50 last:border-0">
+                <span className="font-semibold text-slate-700">{row.id}</span>
+                <span className="text-slate-500">Prix : {row.prix}</span>
+                <span className="text-emerald-700 font-semibold">Payé : {row.paye}</span>
+                <span className={`px-1.5 py-0.5 rounded-full font-bold text-[8.5px] ${row.badge}`}>{row.status}</span>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+    );
+  }
+
+  if (type === "finance-stats") {
+    return (
+      <div className={`w-full h-full bg-slate-50 text-slate-800 flex flex-col justify-between ${compact ? "p-2 gap-1.5" : "p-3 sm:p-4 gap-2.5"} overflow-hidden select-none`}>
+        <div className="flex items-center justify-between">
+          <div className="flex items-center gap-1.5">
+            <div className="p-1 rounded-lg bg-blue-600 text-white">
+              <BarChart3 className={compact ? "w-2.5 h-2.5" : "w-3.5 h-3.5"} />
+            </div>
+            <span className={`font-extrabold ${compact ? "text-[8px]" : "text-xs"}`}>
+              Statistiques Financières & Bénéfice
+            </span>
+          </div>
+          <div className="flex items-center gap-2 text-[8px] font-bold">
+            <span className="text-emerald-600">● Recettes</span>
+            <span className="text-rose-600">● Dépenses</span>
+            <span className="text-blue-600">● Bénéfice</span>
+          </div>
+        </div>
+
+        <div className={`bg-white rounded-lg border border-slate-200 ${compact ? "p-1.5" : "p-2.5"} flex-1 flex flex-col justify-between`}>
+          <svg viewBox="0 0 320 90" className="w-full h-full max-h-28 overflow-visible">
+            <line x1="0" y1="75" x2="320" y2="75" stroke="#e2e8f0" strokeWidth="1" />
+            <line x1="0" y1="45" x2="320" y2="45" stroke="#f1f5f9" strokeWidth="1" strokeDasharray="3 3" />
+            <line x1="0" y1="15" x2="320" y2="15" stroke="#f1f5f9" strokeWidth="1" strokeDasharray="3 3" />
+            <path d="M 10 60 L 70 42 L 130 48 L 190 25 L 250 30 L 310 12 L 310 75 L 10 75 Z" fill="#10b98122" />
+            <polyline fill="none" stroke="#059669" strokeWidth="2.5" points="10,60 70,42 130,48 190,25 250,30 310,12" />
+            <polyline fill="none" stroke="#e11d48" strokeWidth="2" points="10,68 70,62 130,66 190,58 250,60 310,55" />
+            <polyline fill="none" stroke="#2563eb" strokeWidth="2.5" strokeDasharray="4 2" points="10,67 70,55 130,57 190,42 250,45 310,32" />
+          </svg>
+          {!compact && (
+            <div className="grid grid-cols-3 gap-2 pt-2 border-t border-slate-100 text-center text-[9px]">
+              <div className="p-1 rounded bg-emerald-50 text-emerald-700 font-bold">Soldées: 74%</div>
+              <div className="p-1 rounded bg-amber-50 text-amber-700 font-bold">Partielles: 18%</div>
+              <div className="p-1 rounded bg-rose-50 text-rose-700 font-bold">Impayées: 8%</div>
+            </div>
+          )}
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className={`w-full h-full bg-slate-50 text-slate-800 flex flex-col justify-between ${compact ? "p-2 gap-1.5" : "p-3 sm:p-4 gap-2.5"} overflow-hidden select-none`}>
+      <div className="flex items-center justify-between">
+        <div className="flex items-center gap-1.5">
+          <div className="p-1 rounded-lg bg-rose-600 text-white">
+            <Receipt className={compact ? "w-2.5 h-2.5" : "w-3.5 h-3.5"} />
+          </div>
+          <span className={`font-extrabold ${compact ? "text-[8px]" : "text-xs"}`}>
+            Gestion des Dépenses
+          </span>
+        </div>
+        <span className={`px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 font-bold ${compact ? "text-[7px]" : "text-[10px]"}`}>
+          -32 500 DZD
+        </span>
+      </div>
+
+      <div className={`bg-white rounded-lg border border-slate-200 ${compact ? "p-1.5" : "p-2.5"} flex-1 space-y-1.5`}>
+        {[
+          { motif: "Fournitures médicales & vaccins", date: "04/12/2026", montant: "-14 500 DZD" },
+          { motif: "Loyer & charges cabinet", date: "01/12/2026", montant: "-12 000 DZD" },
+          { motif: "Papeterie ordonnances A4", date: "28/11/2026", montant: "-6 000 DZD" },
+        ].slice(0, compact ? 2 : 3).map((d) => (
+          <div key={d.motif} className="flex items-center justify-between border-b border-slate-100 pb-1 last:border-0">
+            <div className="truncate pr-2">
+              <div className={`${compact ? "text-[7px]" : "text-[10px]"} font-bold text-slate-800 truncate`}>{d.motif}</div>
+              {!compact && <div className="text-[8.5px] text-slate-400">{d.date}</div>}
+            </div>
+            <span className={`${compact ? "text-[7px]" : "text-[10px]"} font-extrabold text-rose-600 whitespace-nowrap`}>
+              {d.montant}
+            </span>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+// === AI Assistant Badge (top section, theme colors) ===
+function FloatingAI() {
+  const router = useRouter();
+  const [open, setOpen] = useState(false);
+  const [tip, setTip] = useState(0);
+
+  const tips = [
+    "Rédige un certificat médical…",
+    "Explique le traitement aux parents…",
+    "Résume les signes de gravité…",
+    "Courrier pour un confrère…",
+  ];
+
+  const features = [
+    { icon: FileText, label: "Justifications & courriers" },
+    { icon: MessageSquare, label: "Explications aux parents" },
+    { icon: Stethoscope, label: "Synthèses cliniques" },
+    { icon: Copy, label: "Copie en 1 clic" },
+  ];
+
+  useEffect(() => {
+    const t = setInterval(() => setTip((p) => (p + 1) % tips.length), 3000);
+    return () => clearInterval(t);
+  }, []);
+
+  return (
+    <motion.div
+      className="relative max-w-7xl mx-auto flex justify-end -mt-2 mb-6 z-30"
+      initial={{ opacity: 0, y: -30, scale: 0.9 }}
+      animate={{ opacity: 1, y: 0, scale: 1 }}
+      transition={{ type: "spring", stiffness: 120, damping: 14, delay: 0.4 }}
+    >
+      {/* Bobbing pill */}
+      <motion.div
+        animate={{ y: [0, -5, 0] }}
+        transition={{ duration: 3.5, repeat: Infinity, ease: "easeInOut" }}
+        className="relative"
+      >
+        {/* Pulsing glow */}
+        <motion.div
+          className="absolute -inset-1 rounded-full bg-gradient-to-r from-[var(--color-400)] via-[var(--color-500)] to-[var(--color-700)] blur-md"
+          animate={{ opacity: [0.35, 0.8, 0.35], scale: [1, 1.07, 1] }}
+          transition={{ duration: 2.5, repeat: Infinity, ease: "easeInOut" }}
+        />
+
+        <motion.button
+          type="button"
+          onClick={() => setOpen((o) => !o)}
+          whileHover={{ scale: 1.04 }}
+          whileTap={{ scale: 0.96 }}
+          className="relative flex items-center gap-3 pl-2 pr-4 py-2 rounded-full bg-white/90 backdrop-blur-xl border border-[var(--color-200)] shadow-xl cursor-pointer"
+        >
+          <span className="relative flex items-center justify-center w-10 h-10 rounded-full bg-gradient-to-br from-[var(--color-500)] to-[var(--color-700)] text-white overflow-hidden">
+            <motion.span
+              animate={{ rotate: [0, 15, -15, 0], scale: [1, 1.15, 1] }}
+              transition={{ duration: 3, repeat: Infinity }}
+            >
+              <Sparkles className="w-5 h-5" />
+            </motion.span>
+            <motion.span
+              className="absolute inset-0 bg-white/30"
+              initial={{ x: "-120%" }}
+              animate={{ x: ["-120%", "120%"] }}
+              transition={{ duration: 2.2, repeat: Infinity, repeatDelay: 1.5 }}
+              style={{ skewX: -20 }}
+            />
+          </span>
+
+          <span className="text-left hidden sm:block">
+            <span className="flex items-center gap-1.5 text-sm font-extrabold bg-gradient-to-r from-[var(--color-700)] to-[var(--color-500)] bg-clip-text text-transparent">
+              Assistant IA
+              <span className="relative flex h-2 w-2">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
+              </span>
+            </span>
+            <span className="block h-4 overflow-hidden">
+              <AnimatePresence mode="wait">
+                <motion.span
+                  key={tip}
+                  initial={{ y: 14, opacity: 0 }}
+                  animate={{ y: 0, opacity: 1 }}
+                  exit={{ y: -14, opacity: 0 }}
+                  transition={{ duration: 0.3 }}
+                  className="block text-[11px] text-gray-500"
+                >
+                  {tips[tip]}
+                </motion.span>
+              </AnimatePresence>
+            </span>
+          </span>
+        </motion.button>
+      </motion.div>
+
+      {/* Expandable panel (anchored under the pill) */}
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            initial={{ opacity: 0, y: -10, scale: 0.94 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -10, scale: 0.94 }}
+            transition={{ type: "spring", stiffness: 260, damping: 22 }}
+            className="absolute top-full right-0 mt-3 w-[300px] rounded-2xl bg-white/95 backdrop-blur-xl border border-[var(--color-200)] shadow-2xl overflow-hidden origin-top-right"
+          >
+            <div className="p-4 bg-gradient-to-br from-[var(--color-600)] to-[var(--color-800)] text-white">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-2 font-bold text-sm">
+                  <Sparkles className="w-4 h-4" /> Assistant IA Médical
+                </div>
+                <button
+                  onClick={() => setOpen(false)}
+                  className="p-1 rounded-md hover:bg-white/20 cursor-pointer"
+                  aria-label="Fermer"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+              <p className="text-xs text-white/85 mt-1.5 leading-relaxed">
+                Disponible partout dans l'application, en streaming temps réel.
+              </p>
+            </div>
+
+            <div className="p-3 space-y-1.5">
+              {features.map((f, i) => {
+                const I = f.icon;
+                return (
+                  <motion.div
+                    key={f.label}
+                    initial={{ opacity: 0, x: 16 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: 0.08 * i }}
+                    className="flex items-center gap-2.5 p-2 rounded-lg hover:bg-[var(--color-50)] transition-colors"
+                  >
+                    <span className="p-1.5 rounded-md bg-[var(--color-100)] text-[var(--color-700)]">
+                      <I className="w-3.5 h-3.5" />
+                    </span>
+                    <span className="text-xs font-semibold text-gray-700">{f.label}</span>
+                  </motion.div>
+                );
+              })}
+            </div>
+
+            <div className="p-3 pt-0">
+              <Button
+                onClick={() => router.push("/Consulter")}
+                className="w-full rounded-xl bg-[var(--color-600)] hover:bg-[var(--color-700)] text-white text-xs font-bold h-9 cursor-pointer"
+              >
+                Essayer l'assistant <ArrowRight className="w-3.5 h-3.5 ml-1" />
+              </Button>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </motion.div>
+  );
+}
 
 // === Features Data ===
 const FEATURES = [
@@ -219,14 +690,24 @@ const FEATURES = [
     desc: "Suivi de croissance infantile, constantes cliniques et antécédents médicaux complets.",
   },
   {
+    icon: Coins,
+    title: "Versements & Paiements Patients",
+    desc: "Encaissement multi-tranches par consultation, calcul automatique du reste à payer et suivi des patients débiteurs.",
+  },
+  {
+    icon: Wallet,
+    title: "Trésorerie, Dépenses & Bénéfice Net",
+    desc: "Calcul en temps réel du bénéfice net (versements moins dépenses réelles), suivi des charges et crédits globaux.",
+  },
+  {
+    icon: BarChart3,
+    title: "Statistiques Médicales & Financières",
+    desc: "Tableaux de bord cliniques et courbes comparatives Recettes, Dépenses, Bénéfice et répartition des règlements.",
+  },
+  {
     icon: Pill,
     title: "Ordonnances & Recettes Types",
     desc: "Modèles d'ordonnances prédéfinis pour accélérer les consultations de routine.",
-  },
-  {
-    icon: Activity,
-    title: "Analytique & Stats Avancées",
-    desc: "Graphiques mensuels, hebdomadaires et répartition horaire de l'activité du cabinet.",
   },
   {
     icon: Syringe,
@@ -235,13 +716,33 @@ const FEATURES = [
   },
   {
     icon: Database,
-    title: "Base Cloud Neon PostgreSQL",
-    desc: "Synchronisation fluide, sauvegardes instantanées et haute disponibilité.",
+    title: "Base Cloud & Sauvegarde Chiffrée",
+    desc: "Synchronisation Neon PostgreSQL, sauvegardes AES-256-GCM et restauration intégrale sécurisée.",
   },
   {
     icon: ShieldCheck,
     title: "Impression Hybride Web & Desktop",
     desc: "Compatibilité d'impression universelle pour ordonnances, bilans et justificatifs.",
+  },
+  {
+    icon: Activity,
+    title: "Courbes de Croissance OMS",
+    desc: "Suivi automatisé du poids, de la taille et du périmètre crânien selon les courbes officielles de l'OMS.",
+  },
+  {
+    icon: Sparkles,
+    title: "Assistant IA Médical Intégré",
+    desc: "Rédaction de justifications, courriers pour confrères et explications claires aux parents, accessible partout dans l'application.",
+  },
+  {
+    icon: Zap,
+    title: "IA en Streaming Temps Réel",
+    desc: "Réponses affichées au fil de l'écriture avec arrêt instantané, rendu Markdown structuré et copie en 1 clic.",
+  },
+  {
+    icon: Wifi,
+    title: "IA Sécurisée & Détection Hors Ligne",
+    desc: "Garde-fous médicaux (aucune donnée patient inventée) et détection automatique de l'état en ligne / hors connexion.",
   },
 ];
 
@@ -448,6 +949,8 @@ export default function AproposPage() {
         </div>
       </header>
 
+      {/* AI ASSISTANT BADGE (top section only) */}
+
       <div className="max-w-7xl mx-auto space-y-16">
         {/* ======================================================== */}
         {/* 1. HERO HEADER SECTION WITH TEST APP CTA */}
@@ -473,10 +976,10 @@ export default function AproposPage() {
 
           <p className="text-base sm:text-lg text-gray-600 max-w-3xl mx-auto leading-relaxed">
             Application médicale complète conçue pour digitaliser l'ensemble des
-            processus cliniques du cabinet pédiatrique : consultations,
-            constantes vitales, ordonnances normalisées, examens
-            complémentaires, bilans de laboratoire, suivi vaccinal et
-            statistiques prédictives.
+            processus cliniques et financiers du cabinet pédiatrique :
+            consultations, constantes vitales, ordonnances normalisées, bilans,
+            suivi vaccinal, versements &amp; paiements patients, gestion des
+            dépenses, bénéfice net et statistiques avancées.
           </p>
 
           {/* PRIMARY CTA BUTTON: TESTER L'APPLICATION */}
@@ -709,29 +1212,33 @@ export default function AproposPage() {
 
                               <div className="flex items-center gap-2">
                                 <span className="text-[10px] text-gray-400 font-mono hidden sm:inline">
-                                  public{slide.image}
+                                  {slide.image ? `public${slide.image}` : `Module • ${slide.link}`}
                                 </span>
                                 <button
                                   type="button"
                                   onClick={() => setPreviewImage(slide)}
                                   className="p-1 rounded-md bg-white/10 hover:bg-white/20 text-white transition-colors cursor-pointer"
-                                  title="Agrandir la capture d'écran"
+                                  title="Agrandir l'aperçu"
                                 >
                                   <ExternalLink className="w-3.5 h-3.5" />
                                 </button>
                               </div>
                             </div>
 
-                            {/* Screenshot Image Container */}
+                            {/* Screenshot Image or Interactive UI Mockup Container */}
                             <div
                               onClick={() => setPreviewImage(slide)}
                               className="relative aspect-[16/10] w-full bg-gray-950 overflow-hidden cursor-pointer"
                             >
-                              <img
-                                src={slide.image}
-                                alt={slide.title}
-                                className="w-full h-full object-contain object-top transition-transform duration-500 group-hover:scale-[1.02]"
-                              />
+                              {slide.image ? (
+                                <img
+                                  src={slide.image}
+                                  alt={slide.title}
+                                  className="w-full h-full object-contain object-top transition-transform duration-500 group-hover:scale-[1.02]"
+                                />
+                              ) : (
+                                <SlideMockupPreview type={slide.mockup} />
+                              )}
 
                               {/* Hover Action Badge */}
                               <div className="absolute inset-0 bg-black/35 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center backdrop-blur-[1px]">
@@ -747,38 +1254,6 @@ export default function AproposPage() {
                     );
                   })}
                 </AnimatePresence>
-              </div>
-
-              {/* Thumbnails Grid (All 12 Screenshots) */}
-              <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-12 gap-2 sm:gap-2.5 pt-2">
-                {CAROUSEL_SLIDES.map((slide, idx) => (
-                  <button
-                    key={slide.id}
-                    type="button"
-                    onClick={() => setCurrentSlide(idx)}
-                    className={`group relative rounded-xl overflow-hidden border-2 transition-all duration-200 text-left bg-white cursor-pointer ${
-                      idx === currentSlide
-                        ? "border-[var(--color-600)] ring-2 ring-[var(--color-300)] shadow-md -translate-y-1"
-                        : "border-gray-200 hover:border-[var(--color-300)] opacity-70 hover:opacity-100"
-                    }`}
-                  >
-                    <div className="aspect-[16/10] w-full bg-gray-900 relative overflow-hidden">
-                      <img
-                        src={slide.image}
-                        alt={slide.title}
-                        className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-300"
-                      />
-                      {idx === currentSlide && (
-                        <div className="absolute inset-0 bg-[var(--color-600)]/20 border-b-2 border-[var(--color-600)]" />
-                      )}
-                    </div>
-                    <div className="p-1 bg-white text-center">
-                      <div className="truncate text-[10px] font-semibold text-gray-800">
-                        {slide.badge}
-                      </div>
-                    </div>
-                  </button>
-                ))}
               </div>
             </div>
           )}
@@ -806,7 +1281,7 @@ export default function AproposPage() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {isLoading
-              ? Array.from({ length: 6 }).map((_, i) => (
+              ? Array.from({ length: FEATURES.length }).map((_, i) => (
                   <Card key={i} className="p-6">
                     <Skeleton className="h-10 w-10 rounded-xl mb-4" />
                     <Skeleton className="h-5 w-3/4 mb-2" />
@@ -1319,19 +1794,24 @@ export default function AproposPage() {
             </DialogHeader>
 
             <div className="flex-1 overflow-auto rounded-xl border border-gray-200 mt-3 bg-slate-950 flex items-center justify-center p-1 sm:p-2">
-              {previewImage && (
-                <img
-                  src={previewImage.image}
-                  alt={previewImage.title}
-                  className="w-full h-auto max-h-[72vh] object-contain rounded-lg shadow-lg"
-                />
-              )}
+              {previewImage &&
+                (previewImage.image ? (
+                  <img
+                    src={previewImage.image}
+                    alt={previewImage.title}
+                    className="w-full h-auto max-h-[72vh] object-contain rounded-lg shadow-lg"
+                  />
+                ) : (
+                  <div className="w-full aspect-[16/10] max-h-[72vh] rounded-lg overflow-hidden shadow-lg">
+                    <SlideMockupPreview type={previewImage.mockup} />
+                  </div>
+                ))}
             </div>
 
             <DialogFooter className="pt-3 border-t border-gray-100 flex flex-row items-center justify-between sm:justify-between">
               <div className="text-xs text-gray-500 flex items-center gap-2">
                 <span className="inline-block w-2 h-2 rounded-full bg-emerald-500" />
-                Capture d'écran réelle 1080p
+                {previewImage?.image ? "Capture d'écran réelle 1080p" : "Aperçu interactif du module"}
               </div>
               <div className="flex items-center gap-2">
                 {previewImage?.link && (
